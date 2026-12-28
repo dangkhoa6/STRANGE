@@ -1,0 +1,9 @@
+# Experiment artifacts are intentionally not published
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+.env
+__pycache__/
+data/
+checkpoints/
