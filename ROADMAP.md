@@ -1,18 +1,18 @@
 # Research roadmap
-**Proposed milestones, not completed work**
+**Research specification v0.2 · status as of 30 December 2026**
 
-| Milestone | Deliverable | Gate |
+| Milestone | Current status | Next gate |
 | --- | --- | --- |
-| 0. Definitions | Versioned ontology and annotation guide | Independent reviewers can apply it consistently; ambiguous cases retained |
-| 1. Minimal finite Heart | Exact candidate generation and constraint propagation | Incomplete observations never become asserted facts; hard/soft separation tested |
-| 2. State quantization | Rate–distortion experiments for Eight-Principle codes | Comparable bits and downstream predictive tasks |
-| 3. Phase abstraction | Behavioral and dynamical anchors; action targets; adaptive priors | Show whether five phases beat same-capacity arbitrary alternatives |
-| 4. Synthetic dynamics | Public reproducible simulations including counter-prior systems | Ground-truth coverage and false exclusion measured |
-| 5. Predictive training | JEPA-inspired latent forecasting and masked context | Compare against generic dynamics and set-based inference |
-| 6. Macro-transition vocabulary | Grounded three-axis alternatives, 64-class exploration | Demonstrate usefulness without losing critical trajectories |
-| 7. Real-world validation | Time-series, OM and management studies with domain adapters | Independent evaluation; domain-specific safeguards |
-| 8. Transfer | Fixed-core versus architecture-only transfer | Distinguish reusing code/structure from reusing weights |
+| Definitions and architecture | Initial specification published; DDH proposed | Define concept boundaries and scheme membership, independent agreement and scope |
+| Minimal finite Heart | Internal v0.1 reference; 16 automated tests passed | Public reproducibility after source/license review; constraints and search coverage |
+| Cognitive Dataset and handoff | Internal v0.1 text schema, 13 illustrative fixtures, 20 tests passed | DDH and composition extensions; independently adjudicated training-eligible data |
+| State quantization | FSQ + masks + compact observation codec implemented internally | Matched actual rate–distortion and task performance |
+| Phase abstraction and dynamics | Signed prior, residual and role/state coupling implemented internally | Independently grounded source/target phases; independent promoting/restraint operators; counter-prior experiments |
+| Bát Quái and 64 classes | Experimental 3-bit and ordered pair vocabulary; semantics unresolved | Line/trigram compositional grounding and evidence-linked 64 semantic profiles |
+| Trained Mind | Not implemented | Prompt protocol → reviewed targets → supervised heads/SFT/LoRA → held-out tests |
+| Integrated prediction | Not implemented end-to-end | Autograd parity, masked sequence learning, validated conditional dynamics, set coverage and cost |
+| Real-world validation and transfer | Unvalidated | Longitudinal OM, management or sensor studies as appropriate; domain-specific safeguards; frozen vs fine-tuned/random core |
 
-A separate investigation of cyclic initialization and the sexagenary cycle is deferred until a testable task and appropriate dataset exist.
+Milestone status does not imply empirical benefit. An early synthetic structured-MLP experiment is not STRANGE and a same-family operator recovery test does not establish predictive superiority. The immediate priorities are the DDH/schema extension, phase anchors, compositional semantics, independent effect modeling and fair baselines. Lục thập hoa giáp is deferred and outside the current architecture.
 
-Community proposals are welcome at every milestone. Prioritize transparent negative results over premature expansion.
+No universal trained checkpoint, medical decision system or source code release is claimed by the v0.2 public documentation. Contributions and negative results are welcome; prepare public source and licensing only after maintainer review.

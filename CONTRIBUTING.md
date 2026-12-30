@@ -11,4 +11,4 @@ STRANGE welcomes rigorous interdisciplinary discussion. The most valuable contri
 
 Please clearly label assumptions, hypotheses, demonstrations and validated findings. Do not post private clinical data, unauthorized weights, copyrighted data collections or credentials. Do not reinterpret an unfavorable result solely to preserve a prior.
 
-This is an initial public-reading documentation package; contributors should avoid submitting material requiring licensing or ownership assumptions until contribution terms and attribution are agreed with the maintainers. No software or content license is granted by this draft.
+This is an public-reading research documentation package; contributors should avoid submitting material requiring licensing or ownership assumptions until contribution terms and attribution are agreed with the maintainers. No software or content license is granted by this draft.

@@ -1,11 +1,21 @@
 # Research foundations
-**STRANGE · Research specification v0.1**
+**STRANGE · Research specification v0.2**
 
 ## 1. Research question
 
 Can a structured, finite prior over states and transformations reduce the computation and data required to predict possible futures, without eliminating consequential alternatives?
 
 STRANGE is inspired by four complementary ideas: a fictional exploration of alternative futures (Doctor Strange), predictive learning in embedding space (JEPA), East Asian traditions of change, and information quantization. The aim is to operationalize selected philosophical ideas as falsifiable computational hypotheses, not to validate divination.
+
+## 1a. Danh–Định–Hệ: a proposed theory of cognitive induction
+
+Before assigning a polarity or phase, Mind must determine what is being described, what a concept means, and within which classification or regulatory scheme it is being used. This proposal combines established ideas in terminology, knowledge organization and concept learning; no claim of algorithmic novelty or philosophical priority is made.
+
+- **Danh (Concept Identification):** identify a referent and candidate concepts, including source labels, aliases, language and ambiguity.
+- **Định (Concept Definition):** delimit a concept's intension (defining characteristics) and extension (objects satisfying its criteria within a declared universe), with definition source, exclusions, counterexamples, scope and uncertainty.
+- **Hệ (Classification and Regulatory Scheme):** identify the governing concept scheme, membership rules, authority/version where relevant and position in that scheme. The same object can be classified in several schemes. This is not simply extraction of relations between entities.
+
+The three operations constrain each other iteratively. Coherence among them is not proof of external correctness. Ground their output in evidence and independent review; allow abstention and competing definitions. See [Cognitive Protocol](COGNITIVE_PROTOCOL.md).
 
 ## 2. Possibility before evidence
 
@@ -37,7 +47,7 @@ STRANGE proposes independent evidence channels for both poles. The two may coexi
 
 The Eight Principles extend this into four paired dimensions:
 - Yin–Yang: generalized polarity across features, with a research question about its hierarchical relationship to the remaining pairs.
-- Deficiency–Excess (Hư–Thực): insufficient internal capacity relative to a reference and the presence/intensity of external forcing, as a STRANGE-specific generalization. External forcing need not be harmful. Clinical traditional terminology is richer and must be grounded by the OM adapter.
+- Deficiency–Excess (Hư–Thực): insufficient internal capacity and load/influence relative to operational references, as a candidate STRANGE generalization. External forcing need not be harmful, and clinical Excess is not equivalent to external forcing. Clinical traditional terminology must be grounded separately by the OM adapter.
 - Exterior–Interior (Biểu–Lý): surface versus deeper structural location of an observed imbalance. Depth does not demonstrate causation.
 - Cold–Heat (Hàn–Nhiệt): thermal state relative to a specified reference where measurable. For an abstract system without a justified thermal analogue, the axis is inapplicable rather than metaphorically assigned.
 
@@ -59,13 +69,13 @@ Three concepts must remain distinct: a system's current mode; the mode of an act
 
 Anchors should advance from semantic definitions to observable behavior and ultimately families of dynamical operators. A cyclic ordering is a useful testable prior; equal angular spacing, obligatory sequential progression and a universal count of five are not established facts. A single anchor determines the others only given an independently specified transformation and orientation. Otherwise, additional anchors are required.
 
-Generation and restraint provide an initial signed relation structure. Feedback, delay, amplification, excessive inhibition and reversal must be learnable. A learned model may contradict the prior; this is a result to investigate rather than evidence to suppress. A weak or failed prior should be removable.
+Generation and restraint provide an initial signed relation structure. Evidence of promoting and restraining effects should be retained separately because both can coexist. The current numerical reference splits one signed net operator into positive and negative parts; independent effect operators and their identifiability are a next research task. Feedback, delay, amplification, excessive inhibition and reversal must be learnable. A learned model may contradict the prior; this is a result to investigate rather than evidence to suppress. A weak or failed prior should be removable.
 
 ## 6. Trigrams and ordered transition codes
 
-Three binary axes define eight codes. STRANGE hypothesizes that a useful three-axis projection can be learned or grounded, but the axes are presently unresolved.
+Three binary axes define eight codes. STRANGE hypothesizes that a useful three-axis projection can be learned or grounded, but the axes are presently unresolved. Treat the eight trigrams as position-sensitive compositions of three lines, not eight arbitrary labels. A candidate mapping of lower, middle and upper lines to Earth, Human and Heaven requires textual and empirical grounding; it is not established. Independent line-level and trigram-level annotations should permit coherence checks, disagreement and alternate codes. Quái từ, Thoán, Tượng, Hào, Thuyết Quái and Hệ Từ provide candidate semantic research material; distinguish original texts, translations, commentary, new hypotheses and empirical observations.
 
-Under a proposed temporal interpretation, two ordered codes define 64 macro-transition classes. Selecting a transition means investigating what the endpoint would imply, how it relates to the current state and which conditions could produce it. It does not select a guaranteed future. Classical hexagram construction and interpretation should not be equated with this experimental encoding.
+Under a proposed temporal interpretation, two ordered codes define 64 macro-transition classes. Selecting a transition means investigating what the endpoint would imply, how it relates to the current state and which conditions could produce it. It does not select a guaranteed future. Classical hexagram construction and interpretation should not be equated with this experimental encoding. Each proposed transition class requires a semantic profile of start/end character, relation, conditions, limiting circumstances and evidence. A 64-class vocabulary is not an exhaustive inventory of physical futures.
 
 ## 7. Dynamic balance
 

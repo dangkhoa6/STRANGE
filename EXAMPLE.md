@@ -14,3 +14,9 @@ Suppose a subsequently observed hard constraint establishes that the Heavenly po
 A prior or learned preference about phase interaction could rank the remaining candidates. It cannot eliminate any solely because its soft score is low. No probability is assigned in this illustrative example.
 
 This illustrates a principle only: exhaustive enumeration can be practical for a small finite abstraction, and new constraints can narrow it. It does not prove that five phases, Eight-Principle semantics or the proposed triadic abstraction improve real forecasting.
+
+## Internal reference illustration (v0.2 documentation)
+
+A separate internal Heart example with 54 numeric slots and five levels per slot has 5^36 possible codes when the 18 slots of each of Heaven and Earth are entirely unknown and applicable. It counts these symbolically, reports a budget-exceeded result if exact search is too large, and does not report physical impossibility. With three explicitly declared joint support prototypes per missing role and three two-step action plans, it evaluates 9 × 3 = 27 combinations. Its sample macro pairs use adapter-defined, unvalidated binary contrasts, not grounded trigram meanings.
+
+The internal dataset bridge fixture P012 has two observed Human polarity slots (0.75 and 0.50), 52 unknown applicable slots, and unknown action status. The compact SHQ1 observation has 23 bytes including its numeric header and masks; evidence/frame/action metadata are excluded. No action plan is invented. This is a synthetic mask-handoff illustration, not a measured clinical case or a compression benchmark. The source packages have not yet been released publicly; external reproduction is pending.

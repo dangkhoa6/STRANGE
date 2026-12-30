@@ -19,3 +19,9 @@ This is a starting bibliography for positioning the research proposal, not a sys
 7. *Philosophy in Han Dynasty China*. [Stanford Encyclopedia of Philosophy](https://plato.stanford.edu/entries/han-dynasty/). Background on early correlative cosmology and five-phase accounts. These traditions provide inspiration, not experimental confirmation.
 
 Additional literature review is needed for dynamical systems, graph abstractions, symbolic dynamics, possibilistic and set-membership inference, handling of partially observed environments, and the historical development of the Eight Principles in East Asian medicine.
+
+## Knowledge organization, evidence quality and engineering references
+
+8. W3C (2009). [SKOS Simple Knowledge Organization System Reference](https://www.w3.org/TR/skos-reference/). Concept identifiers, labels and concept schemes; distinguishes knowledge-organization systems from formal ontologies. Useful background for DDH; not evidence that DDH improves cognition.
+9. Kahn, M. G., et al. (2016). *A Harmonized Data Quality Assessment Terminology and Framework for the Secondary Use of Electronic Health Record Data*. [Full text](https://pmc.ncbi.nlm.nih.gov/articles/PMC5051581/). Conformance, completeness and plausibility inform the distinction between document checks and independent empirical evidence.
+10. Jingyao Gong. [MiniMind](https://github.com/jingyaogong/minimind), project repository. A practical engineering reference for compact language models, transparent training code and reproducibility; not incorporated as a trained STRANGE Mind or demonstrated baseline.

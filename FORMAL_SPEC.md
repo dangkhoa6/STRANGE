@@ -1,5 +1,5 @@
 # Formal specification (candidate)
-**Version 0.1 — notation and contracts may change**
+**Research specification v0.2 — candidate formalism; internal numerical reference remains v0.1**
 
 ## 1. State, frame and observation
 
@@ -9,13 +9,15 @@ Each extracted feature has a scope, reference, time, evidence pointer and applic
 
 For quantitative axes, a positive and a negative deviation from a domain-specified reference can be measured separately across scopes. More general semantic channels require independently grounded annotations. Aggregation must not cancel opposing evidence or conflate distinct subjects.
 
+For the numerical reference, also retain a phase-coordinate tensor $Z_t$ of shape $(3,5,2)$ with values in $[-1,1]$. The final dimension stores local real and imaginary coordinates; it is not a categorical probability. The 24 $B$ channels and 30 $Z$ coordinates form 54 numeric slots, each with distinct observation and applicability masks. A concrete candidate state differs from a partial observation.
+
 ## 2. Structured quantization
 
 With $L_k$ discrete levels per channel, a candidate scalar quantizer is
 
 $$q_k(x)=\operatorname{round}((L_k-1)\,\operatorname{clip}(x,0,1)).$$
 
-Decode by dividing by $L_k-1$. The product codebook has $\prod_k L_k$ possible combinations, with a theoretical information ceiling of $\sum_k\log_2 L_k$ bits. Actual fixed-length coding may require rounding up, and masks, identifiers, evidence pointers, interactions and headers incur additional cost.
+Decode by dividing by $L_k-1$. For a channel on $[l,h]$, first rescale to $[0,1]$ and undo that rescaling on decode. The reference uses five levels per group by default (B: [0,1], Z: [-1,1]). The product codebook has $\prod_k L_k$ possible combinations, with a theoretical information ceiling of $\sum_k\log_2 L_k$ bits. Actual fixed-length coding may require rounding up, and masks, identifiers, evidence pointers, interactions and headers incur additional cost.
 
 Eight binary state channels give $2^8=256$ codes for one fully applicable, fully observed component. The tripartite tensor has 24 state channels, not just eight. None of these cardinalities implies that all codes are empirically realizable.
 
@@ -47,6 +49,27 @@ $$S_{t+1}\in F_\theta(S_t,U_t,C_t).$$
 
 A single deterministic prediction is a special case. Use actions, boundaries and history explicitly; do not infer causality from predictive accuracy.
 
+### Numerical reference v0.1 (implemented internally)
+
+The local complex-coordinate representation keeps five complex nodes for each role, rather than retaining only a summed resultant. Define $A_0[i,j]$ as +1 for a one-step cyclic edge from j to i, -1 for a two-step edge, otherwise 0. The checkpoint-constant effective operator is $A=A_0\odot\exp(g)+D$ (ten active gains and 25 signed residuals). A trainable off-diagonal 3×3 role operator R has six coefficients. Shared cross-maps W_bz (8×10) and W_zb (10×8) and five angular rates complete the 206 parameters. The initial topology is a soft prior.
+
+In local coordinates, with x = B - 0.5 on applicable channels and known directed action tensor U[r,s,i,j] (target role, source role, target phase, source phase), the reference uses the following index-aware update:
+
+```text
+F[r,i,j] = sum_s U[r,s,i,j] * (1 + 0.5 Re(Z[s,j]))
+drive[r,i] = sum_j A[i,j] * F[r,i,j]
+
+dZ = -d_z Z + A Z + R Z + reshape(x W_bz)
+     + i Ω Z + drive_in_real_coordinate
+Z_next = mask(clip_and_optional_FSQ(Z + dt dZ))
+dB = -d_b x + R x + flatten(Z_next) W_zb
+B_next = mask(clip_and_optional_FSQ(B + dt dB))
+```
+
+Here A acts along phases, R along roles; dt and decay constants are configured, and output FSQ is optional (off by default). Bounds and clipping are not proof of stability. The trainer minimizes masked one-step squared error plus optional residual regularization. The current $A^+=\max(A,0)$ and $A^-=\max(-A,0)$ are derived from a single signed matrix, **not** independently identifiable simultaneous effect operators. The data schema retains separate promote/restrain evidence; a future Heart must model both independently and validate them on data.
+
+The SHQ1 compact observation representation uses a four-byte identifier, two 16-bit level counts, two seven-byte masks, observed symbols at fixed-length bits and zero padding. It excludes frame/evidence metadata and actions. This is loss of numeric precision with mask preservation, not proof of task-preserving semantic compression.
+
 ## 5. Reasoning under missingness
 
 Let $\Omega$ be a finite candidate grid (or a symbolic representation of it) and $O$ a partial observation. Define the admissible state set
@@ -65,17 +88,23 @@ For two missing boundary components with two binary polarity channels each, ther
 
 An empty candidate set triggers a contradiction, out-of-vocabulary alert or model review rather than forced completion.
 
+For the reference with two fully unknown and applicable roles and five levels per coordinate, there are 5^36 candidate codes. A search-budget error is unresolved inference, not an empty admissible set. Exact enumeration is only available within submitted finite joint support and explicit action plans; there is no certified symbolic propagation in the current reference.
+
 ## 6. Macro-transitions
 
 Let $Q_3$ be a candidate three-bit encoder, constrained or learned only after defining useful macrostate axes. The set of macro-transitions at horizon $h$ is
 
 $$\mathcal T_h=\{(Q_3(s_t),Q_3(s_{t+h})): s_t,s_{t+h}\text{ lie on an admissible trajectory}\}.$$
 
-The ordered pair vocabulary has at most 64 classes. If the start code is known, there are at most eight possible end codes. Preserve witness paths, branching conditions, elapsed time, uncertainty and finer state information wherever available. The diagonal is an unchanged macro-code, not proof of unchanged microstate.
+The ordered pair vocabulary has at most 64 classes. Current reference contrasts yield experimental bits with deadband alternatives and an ordered index 8 Q_start + Q_end. They are not learned classical trigrams. Test semantic composition with independent line-level, trigram-level and transition-level anchors; preserving mixed polarity and ambiguity is required. If the start code is known, there are at most eight possible end codes. Preserve witness paths, branching conditions, elapsed time, uncertainty and finer state information wherever available. The diagonal is an unchanged macro-code, not proof of unchanged microstate.
 
 ## 7. Energy
 
 Any energy function $E$ must declare its domain, units (if any), reference and interpretation. $\Delta E=E(s_t)-E(s_{t+h})$ measures change in this defined model quantity. A positive value is neither evidence of real-world intervention benefit nor a causal estimate. Where intended, evaluate stability using appropriate theory for forced and stochastic systems. Domain outcomes and utility remain separate.
+
+The reference uses a candidate quadratic potential around an adapter-supplied reference:
+$$E(S)=\tfrac12\sum_k w_k(S_k-S_{\mathrm{ref},k})^2+\tfrac\lambda2\|A(Z-Z_{\mathrm{ref}})\|^2.$$
+Weights and graph coefficient are nonnegative and applicability masks are respected. The reported ranges/ranks compare this quantity only; E has not been demonstrated to be a Lyapunov function or a universal balance measure.
 
 ## 8. Testable properties
 
